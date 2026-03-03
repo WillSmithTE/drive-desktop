@@ -163,6 +163,7 @@ export const en = {
         },
       },
       'auto-startup': 'Start Internxt on system startup',
+      'start-minimized': 'Start minimized to system tray',
       sync: {
         folder: 'Virtual Drive location',
         changeLocation: 'Change location',

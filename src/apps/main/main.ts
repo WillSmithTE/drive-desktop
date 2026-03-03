@@ -12,6 +12,7 @@ import 'dotenv/config';
 import { PATHS } from '@/core/electron/paths';
 import { setupElectronLog } from '@internxt/drive-desktop-core/build/backend';
 
+import electronStore from './config';
 import { setupAutoLaunchHandlers } from './auto-launch/handlers';
 import { checkIfUserIsLoggedIn, emitUserLoggedIn, setIsLoggedIn, setupAuthIpcHandlers } from './auth/handlers';
 import { setupDeviceIpc } from './device/handlers';
@@ -40,6 +41,12 @@ app.setPath('crashDumps', join(PATHS.LOGS, 'crash'));
 crashReporter.start({ uploadToServer: false, compress: false });
 
 setupElectronLog({ logsPath: PATHS.LOGS });
+
+function shouldStartMinimized(): boolean {
+  const hasCLIFlag = process.argv.includes('--minimized') || process.argv.includes('--start-in-tray');
+  const hasSetting = electronStore.get('startMinimized');
+  return hasCLIFlag || hasSetting;
+}
 
 if (process.defaultApp) {
   if (process.argv.length >= 2) {
@@ -123,9 +130,12 @@ app
     await createWidget();
 
     const isLoggedIn = checkIfUserIsLoggedIn();
+    const startMinimized = shouldStartMinimized();
+
+    logger.debug({ msg: 'Startup flags', startMinimized, isLoggedIn });
 
     if (isLoggedIn) {
-      await emitUserLoggedIn();
+      await emitUserLoggedIn({ startMinimized });
     } else {
       setIsLoggedIn(false);
       showFrontend();

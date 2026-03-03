@@ -62,6 +62,12 @@ const api = {
   toggleAutoLaunch() {
     return ipcRenderer.invoke('toggle-auto-launch');
   },
+  isStartMinimizedEnabled() {
+    return ipcRenderer.invoke('get-start-minimized');
+  },
+  toggleStartMinimized() {
+    return ipcRenderer.invoke('toggle-start-minimized');
+  },
   getBackupsInterval(): Promise<number> {
     return ipcRenderer.invoke('get-backups-interval');
   },

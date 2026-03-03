@@ -164,6 +164,7 @@ export const es: Translation = {
         },
       },
       'auto-startup': 'Iniciar Internxt al arrancar el sistema',
+      'start-minimized': 'Iniciar minimizado en la bandeja del sistema',
       sync: {
         folder: 'Ubicación Drive virtual',
         changeLocation: 'Cambiar ubicación',
