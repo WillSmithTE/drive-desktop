@@ -16,6 +16,7 @@ export const defaults: AppStore = {
   lastOnboardingShown: '',
   preferedLanguage: DEFAULT_LANGUAGE,
   preferedTheme: 'system',
+  startMinimized: false,
   'patch-executed-2-5-1': false,
   'migrations.v2-5-1-add-user-uuid-to-database': false,
   'migrations.v2-5-7-remove-antivirus-table': false,

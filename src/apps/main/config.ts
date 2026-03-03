@@ -17,6 +17,7 @@ const schema: Schema<AppStore> = {
   lastOnboardingShown: { type: 'string' },
   preferedLanguage: { type: 'string' },
   preferedTheme: { type: 'string' },
+  startMinimized: { type: 'boolean' },
   'patch-executed-2-5-1': { type: 'boolean' },
   'migrations.v2-5-1-add-user-uuid-to-database': { type: 'boolean' },
   'migrations.v2-5-7-remove-antivirus-table': { type: 'boolean' },

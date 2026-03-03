@@ -64,11 +64,13 @@ export function setupAuthIpcHandlers() {
   });
 }
 
-export async function emitUserLoggedIn() {
-  logger.debug({ tag: 'AUTH', msg: 'User logged in' });
+export async function emitUserLoggedIn({ startMinimized = false }: { startMinimized?: boolean } = {}) {
+  logger.debug({ tag: 'AUTH', msg: 'User logged in', startMinimized });
 
   setIsLoggedIn(true);
-  showFrontend();
+  if (!startMinimized) {
+    showFrontend();
+  }
 
   TokenScheduler.schedule();
 

@@ -164,6 +164,7 @@ export const fr: Translation = {
         },
       },
       'auto-startup': 'Démarrer Internxt au démarrage du système',
+      'start-minimized': 'Démarrer minimisé dans la barre des tâches',
       sync: {
         folder: 'Emplacement Drive virtuel',
         changeLocation: "Changer d'emplacement",
